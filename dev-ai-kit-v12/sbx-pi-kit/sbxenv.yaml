@@ -8,9 +8,9 @@ kits:
 workspace: ./weekly85
 
 env:
+  SHELL: /bin/bash
   OLLAMA_HOST: http://192.168.122.1:11434
   OPENAI_BASE_URL: http://192.168.122.1:11434/v1
   OPENAI_API_KEY: ollama
   OLLAMA_MODEL: inkling-2-mini
-  GITHUB_TOKEN: ${GITHUB_TOKEN}
-  GH_TOKEN: ${GITHUB_TOKEN}
+

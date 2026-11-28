@@ -30,7 +30,8 @@ curl -fsS "${OLLAMA_URL}/api/tags" >/dev/null
 cd "${KIT_DIR}"
 set -a && source ./.env && set +a
 sbx env rm --force >/dev/null 2>&1 || true
-sbx env create --force
+sbx env create --force 
+echo "$GITHUB_TOKEN" | sbx secret set github --sandbox $SANDBOX_NAME --force
 
 # 5. Allow required egress domains in sbx network policy (prevents HTTP 403)
 ALLOWED_HOSTS=(
@@ -54,6 +55,6 @@ for host in "${ALLOWED_HOSTS[@]}"; do
 done
 
 # 6. Run internal sandbox bootstrap script (installs herdr server, pi models.json, openspec, gh, 5 skills)
-sbx env exec -- bash -lc "chmod +x ./scripts/sbx-bootstrap.sh && ./scripts/sbx-bootstrap.sh"
+sbx env exec  -- bash -lc "chmod +x ./scripts/sbx-bootstrap.sh && ./scripts/sbx-bootstrap.sh"
 
 echo "VM and Sandbox '${SANDBOX_NAME}' ready. Enter with: sbx env exec -- bash -l"
